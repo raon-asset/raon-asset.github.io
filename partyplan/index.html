@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Party Plan Generator: Roles & Timeline for Your Party (Free) | Pantal Studio</title>
+<meta name="description" content="Free party planner. Enter guest count, party type and start time to get a role list (host, DJ, game master, photographer…) and a minute-by-minute timeline. New Year's Eve, Christmas, birthday and game night. No sign-up.">
+<meta property="og:title" content="Party Plan Generator — roles & timeline in 10 seconds">
+<meta property="og:description" content="Who does what, and when. Free, no sign-up, nothing stored.">
+<link rel="canonical" href="https://raon-asset.github.io/partyplan/">
+<style>
+:root{color-scheme:light;--bg:#fbf7f0;--ink:#1f1a17;--mute:#6b625b;--card:#fff;--line:#e9e1d6;--accent:#c8402e;--accent2:#1f6f78;--chip:#f3ebdf}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#141210;--ink:#f1ebe3;--mute:#a79d93;--card:#1d1a17;--line:#2e2924;--accent:#ff7a5c;--accent2:#5fc3cf;--chip:#272220}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,"Times New Roman",serif;background:var(--bg);color:var(--ink);line-height:1.5;padding:20px 16px 56px}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:1.9rem;line-height:1.15;letter-spacing:-.01em}
+h2{font-size:1.15rem;margin:0 0 10px;font-family:system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--accent2);font-size:.85rem}
+p.lead{color:var(--mute);margin:8px 0 22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+label{display:block;font-family:system-ui,sans-serif;font-size:.8rem;color:var(--mute);margin-bottom:4px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+input,select,textarea{width:100%;font:inherit;font-family:system-ui,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+textarea{min-height:96px;resize:vertical}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+button{font:inherit;font-family:system-ui,sans-serif;font-weight:600;padding:11px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.roles{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.roles li{background:var(--chip);border-radius:10px;padding:10px 12px}
+.roles b{display:block;font-family:system-ui,sans-serif;font-size:.95rem}
+.roles small{color:var(--mute);display:block;font-size:.8rem;line-height:1.35}
+.roles .who{color:var(--accent);font-family:system-ui,sans-serif;font-size:.85rem;margin-top:4px;display:block}
+.tl{list-style:none;border-left:2px solid var(--line);margin-left:6px;padding-left:16px}
+.tl li{position:relative;padding:4px 0 14px}
+.tl li::before{content:"";position:absolute;left:-23px;top:12px;width:10px;height:10px;border-radius:50%;background:var(--accent2)}
+.tl time{font-family:system-ui,sans-serif;font-weight:700;font-size:.9rem;color:var(--accent2);display:inline-block;min-width:64px}
+.tl .big{font-weight:700}
+.tl small{display:block;color:var(--mute);font-size:.85rem}
+.note{font-family:system-ui,sans-serif;font-size:.85rem;color:var(--mute);margin-top:10px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-family:system-ui,sans-serif;font-size:.9rem;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+footer{font-family:system-ui,sans-serif;font-size:.85rem;color:var(--mute);margin-top:28px;line-height:1.6}
+footer a{color:var(--accent)}
+.game{border:1px dashed var(--accent);border-radius:12px;padding:14px;margin-top:16px;font-family:system-ui,sans-serif;font-size:.92rem}
+@media(max-width:520px){.grid,.roles{grid-template-columns:1fr}h1{font-size:1.6rem}}
+@media print{body{background:#fff;color:#000;padding:0}.card{border:0;padding:0}#form,.btns,footer,.toast,.game{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Who does what, and when.</h1>
+<p class="lead">A party plan in ten seconds: roles for your guests and a minute-by-minute timeline. Free, no sign-up, nothing is stored.</p>
+
+<div class="card" id="form">
+  <div class="grid">
+    <div><label for="type">Party</label>
+      <select id="type">
+        <option value="nye">New Year's Eve</option>
+        <option value="xmas">Christmas</option>
+        <option value="birthday">Birthday</option>
+        <option value="dinner">Dinner / game night</option>
+      </select></div>
+    <div><label for="n">Guests (including you)</label><input id="n" type="number" min="2" max="40" value="10"></div>
+    <div><label for="start">Start time</label><input id="start" type="time" value="20:00"></div>
+    <div><label for="dur">Length (hours)</label><input id="dur" type="number" min="2" max="8" step="0.5" value="4.5"></div>
+  </div>
+  <div style="margin-top:12px"><label for="names">Guest names, one per line (optional — leave empty for numbered slots)</label>
+    <textarea id="names" placeholder="Mina&#10;Jay&#10;Sam"></textarea></div>
+  <div class="btns">
+    <button class="primary" id="go">Make the plan</button>
+    <button id="shuffle">Shuffle roles</button>
+    <button id="copy">Copy plan as text</button>
+    <button id="link">Copy link to this setup</button>
+  </div>
+</div>
+
+<div class="card"><h2>Roles</h2><ul class="roles" id="roles"></ul>
+  <p class="note" id="rolesNote"></p></div>
+
+<div class="card"><h2>Timeline</h2><ul class="tl" id="tl"></ul>
+  <div class="game" id="gameTip"></div></div>
+
+<footer>
+  Made by <b>Pantal Studio</b>. Nothing you type leaves your browser.<br>
+  Hosting a bigger night? Our printable <a href="https://www.etsy.com/listing/4644411505/murder-mystery-party-game" rel="noopener">Murder Mystery Party Game</a> runs 60–90 minutes for 6–12 players. We also make <a href="https://www.etsy.com/listing/4643926944/custom-song-and-photo-lyric-video" rel="noopener">custom songs from your story</a> (AI-made, checked by a person).
+</footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const ROLES=[
+ {k:'host',t:'Host',d:'Welcomes people, keeps an eye on the room, says the first words.',min:1,all:1},
+ {k:'cohost',t:'Co-host',d:'Second pair of hands: refills, latecomers, the host\'s backup.',min:8,all:1},
+ {k:'dj',t:'DJ',d:'Owns the playlist. Low volume while people arrive, louder after food.',min:3,all:1},
+ {k:'gm',t:'Game master',d:'Explains the games, keeps score, calls time.',min:4,all:1},
+ {k:'photo',t:'Photographer',d:'One group photo early, before anyone leaves. Candid shots later.',min:4,all:1},
+ {k:'drinks',t:'Drinks captain',d:'Ice, cups, water on the table, nobody stuck with an empty glass.',min:5,all:1},
+ {k:'snacks',t:'Snack scout',d:'Keeps the food table alive and warns when something runs out.',min:6,all:1},
+ {k:'count',t:'Countdown caller',d:'Watches the clock from 23:45 and starts the 10-second count.',min:3,types:['nye']},
+ {k:'toast',t:'Toast giver',d:'One short toast. 30 seconds, one memory, one wish.',min:5,types:['nye','birthday','xmas']},
+ {k:'gift',t:'Gift exchange referee',d:'Runs the gift swap: order, rules, the one allowed steal.',min:6,types:['xmas']},
+ {k:'cake',t:'Cake guardian',d:'Hides the cake, lights the candles, dims the lights on cue.',min:4,types:['birthday']},
+ {k:'time',t:'Timekeeper',d:'Nudges the room between blocks so the night keeps moving.',min:10,all:1},
+ {k:'door',t:'Door greeter',d:'Coats, shoes, "the bathroom is there", first drink in hand.',min:12,all:1},
+];
+const BLOCKS={
+ dinner:[['Arrival & drinks',25,'Music low. Name tags if people don\'t all know each other.'],['Icebreaker',15,'Two truths and a lie, or "what was your 2026 in three words".'],['Food',50,'Buffet beats plated: people keep moving and talking.'],['Game round 1',35,'The main game. Explain rules in under 2 minutes.'],['Music & mingle',25,'Turn it up a notch. Photographer goes to work.'],['Game round 2',30,'Something loud and quick: charades, a quiz, a drawing game.'],['Wind-down',20,'Lights a bit warmer, tea or water out, playlist slows.']],
+ xmas:[['Arrival & warm drinks',25,'Mulled wine or cider. Coats somewhere obvious.'],['Icebreaker',15,'Best and worst present you ever got.'],['Dinner',50,'Save room: dessert comes after the gift swap.'],['Gift exchange',30,'White elephant: draw numbers, one steal per gift.'],['Game',30,'Charades with holiday films, or a quiz.'],['Dessert & music',25,'Dessert out, lights down, playlist up.'],['Wind-down',20,'Leftovers boxed up for guests to take home.']],
+ birthday:[['Arrival & drinks',25,'Birthday person gets greeted, not put to work.'],['Icebreaker',15,'Everyone shares one story about the birthday person.'],['Food',45,'Keep the cake hidden until the cue.'],['Game',35,'Something the birthday person actually likes.'],['Cake & toast',20,'Lights down, candles, one short toast, then cake.'],['Music & photos',30,'Group photo first, then candid shots.'],['Wind-down',20,'Gifts opened now if that\'s your style.']],
+ nye:[['Arrival & drinks',25,'Music low. Count heads for midnight glasses.'],['Icebreaker',15,'Best moment of 2026, one sentence each.'],['Food',50,'Buffet. Keep the table going until late.'],['Game round 1',35,'The main game; finish before 23:00.'],['Music & mingle',30,'Playlist up. Resolutions written on cards for a jar.'],['Game round 2',25,'Short and loud: a year-in-review quiz.']],
+};
+const TIPS={
+ dinner:'Need a main game? A printable murder mystery fills "Game round 1" exactly: 60–90 minutes, 6–12 players, no prep beyond printing.',
+ xmas:'Gift exchange rule that always works: numbers drawn from a hat, each gift can be stolen once, and the first person gets a final swap.',
+ birthday:'Hide the cake in a cooler bag, not the fridge: nobody opens a bag at a party.',
+ nye:'Fill every glass at 23:50, not 23:59. Countdown caller counts from 10, out loud, with the music off.',
+};
+function params(){const u=new URL(location);const g=k=>u.searchParams.get(k);if(g('t'))$('type').value=g('t');if(g('n'))$('n').value=g('n');if(g('s'))$('start').value=g('s');if(g('d'))$('dur').value=g('d')}
+function namesList(){return $('names').value.split('\n').map(s=>s.trim()).filter(Boolean)}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+let assigned=[];
+function roles(reshuffle){
+  const type=$('type').value,n=Math.max(2,Math.min(40,+$('n').value||2));
+  const list=ROLES.filter(r=>(r.all||r.types.includes(type))&&n>=r.min);
+  const crew=Math.max(0,Math.floor(n/8)-0);for(let i=0;i<crew&&n>=8;i++)list.push({k:'clean'+i,t:'Cleanup crew'+(crew>1?' #'+(i+1):''),d:'Last 20 minutes: bags, bottles, surfaces. Done before the host notices.'});
+  const names=namesList();let people=names.length?names.slice():Array.from({length:n},(_,i)=>'Guest '+(i+1));
+  if(reshuffle||assigned.length!==people.length)assigned=shuffle(people.slice());
+  const ul=$('roles');ul.innerHTML='';
+  list.forEach((r,i)=>{const li=document.createElement('li');li.innerHTML=`<b>${r.t}</b><small>${r.d}</small><span class="who">${assigned[i]||'— unassigned'}</span>`;ul.appendChild(li)});
+  if(list.length>people.length)list.length=people.length;
+  const rest=people.length-list.length;
+  $('rolesNote').textContent=rest>0?`${rest} ${rest===1?'guest has':'guests have'} no job except one thing: bring one song for the playlist.`:'Everyone has a job. That is the whole trick.';
+  return list;
+}
+function fmt(m){m=((m%1440)+1440)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')}
+function timeline(){
+  const type=$('type').value;const [h,mi]=($('start').value||'20:00').split(':').map(Number);let t=h*60+mi;const dur=Math.round((+$('dur').value||4)*60);
+  let blocks=BLOCKS[type].map(b=>b.slice());let out=[];
+  if(type==='nye'){
+    const mid=1440;let avail=mid-t-20;if(t>mid-60)avail=0;
+    if(avail>0){const base=blocks.reduce((s,b)=>s+b[1],0);blocks.forEach(b=>b[1]=Math.max(10,Math.round(b[1]*avail/base/5)*5))}else blocks=[];
+    let c=t;blocks.forEach(b=>{out.push([c,b[0],b[2]]);c+=b[1]});
+    out.push([Math.max(c,mid-20),'Countdown prep','Glasses filled, everyone in one room, music ready to cut.',1]);
+    out.push([mid-1,'Countdown & toast','10… 1. Toast giver speaks. 30 seconds, no more.',1]);
+    out.push([mid+5,'Photos & dance','Group photo while everyone is still in one room.']);
+    out.push([mid+35,'Wind-down','Water out, playlist slows, taxis called.']);
+    out.push([Math.max(mid+60,t+dur),'End','']);
+  }else{
+    const base=blocks.reduce((s,b)=>s+b[1],0);blocks.forEach(b=>b[1]=Math.max(10,Math.round(b[1]*dur/base/5)*5));
+    let c=t;blocks.forEach(b=>{out.push([c,b[0],b[2],/Cake|Gift/.test(b[0])?1:0]);c+=b[1]});out.push([c,'End','']);
+  }
+  const ul=$('tl');ul.innerHTML='';out.forEach(([m,title,note,big])=>{const li=document.createElement('li');li.innerHTML=`<time>${fmt(m)}</time> <span class="${big?'big':''}">${title}</span>${note?`<small>${note}</small>`:''}`;ul.appendChild(li)});
+  $('gameTip').textContent=TIPS[type];
+  return out;
+}
+function render(reshuffle){roles(reshuffle);timeline()}
+function toast(s){const e=$('toast');e.textContent=s;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1600)}
+function planText(){const typeName=$('type').options[$('type').selectedIndex].text;let s=`${typeName} party plan — ${$('n').value} guests, ${$('start').value}\n\nROLES\n`;document.querySelectorAll('#roles li').forEach(li=>{s+=`- ${li.querySelector('b').textContent}: ${li.querySelector('.who').textContent}\n`});s+=`\nTIMELINE\n`;document.querySelectorAll('#tl li').forEach(li=>{s+=`${li.querySelector('time').textContent} ${li.querySelector('span').textContent}\n`});return s+`\nraon-asset.github.io/partyplan`}
+async function copy(text,msg){try{await navigator.clipboard.writeText(text);toast(msg)}catch(e){const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();toast(msg)}}
+$('go').onclick=()=>render(false);$('shuffle').onclick=()=>render(true);
+$('copy').onclick=()=>copy(planText(),'Plan copied');
+$('link').onclick=()=>{const u=new URL(location.origin+location.pathname);u.searchParams.set('t',$('type').value);u.searchParams.set('n',$('n').value);u.searchParams.set('s',$('start').value);u.searchParams.set('d',$('dur').value);copy(u.toString(),'Link copied')};
+['type','n','start','dur'].forEach(id=>$(id).addEventListener('change',()=>render(false)));
+$('names').addEventListener('input',()=>render(true));
+params();render(true);
+</script>
+</body>
+</html>
